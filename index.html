@@ -7,19 +7,25 @@
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:linear-gradient(135deg,#090605,#1f120b 45%,#3d2214 85%,#140b07);color:#f5ebe0;font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',sans-serif;line-height:1.6;min-height:100vh}
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(217,142,84,.12) 1px,transparent 1px);background-size:32px 32px}
+body{background:linear-gradient(135deg,#080504,#1f120b 45%,#3d2214 85%,#120906);color:#f5ebe0;font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-image:radial-gradient(rgba(217,142,84,.12) 1px,transparent 1px);background-size:32px 32px}
+.sp{position:absolute;border-radius:50%;animation:fl 6s ease-in-out infinite alternate}
+.p1{width:110px;height:110px;top:10%;right:5%;background:radial-gradient(circle at 30% 30%,#f3c69f,#8c4a27 55%,#140b07 92%);opacity:.55}
+.p2{width:140px;height:140px;bottom:8%;left:4%;background:radial-gradient(circle at 30% 30%,#e09f67,#592c16 55%,#0d0806 92%);opacity:.5;animation-delay:-2.5s}
+@keyframes fl{0%{transform:translateY(0)}100%{transform:translateY(-24px)}}
+
 nav,header,section,footer{position:relative;z-index:2}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.9rem 5%;background:rgba(13,8,6,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,142,84,.3)}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.85rem 5%;background:rgba(13,8,6,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,142,84,.3)}
 .logo{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;text-decoration:none;background:linear-gradient(90deg,#f5ebe0,#e09f67,#b06534);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .nav-right{display:flex;align-items:center;gap:6px;position:relative}
-.nbtn{padding:.38rem .7rem;border-radius:50px;background:rgba(217,142,84,.12);border:1px solid rgba(217,142,84,.4);color:#f5ebe0;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
-.nbtn.active,.nbtn:hover{background:linear-gradient(135deg,#b06534,#6e3919);border-color:#f3b582;color:#fff;box-shadow:0 0 12px rgba(217,142,84,.5)}
+.nbtn{padding:.38rem .72rem;border-radius:50px;background:rgba(217,142,84,.12);border:1px solid rgba(217,142,84,.4);color:#f5ebe0;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
+.nbtn.active,.nbtn:hover{background:linear-gradient(135deg,#b06534,#6e3919);border-color:#f3b582;color:#fff;box-shadow:0 0 12px rgba(217,142,84,.55)}
+
 .dots-btn{width:36px;height:36px;border-radius:50%;background:rgba(217,142,84,.15);border:1px solid rgba(217,142,84,.45);color:#f5ebe0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.dropdown{position:absolute;top:45px;right:0;background:#1c100a;border:1px solid #b06534;border-radius:14px;padding:6px;min-width:140px;box-shadow:0 10px 25px rgba(0,0,0,.8);display:none;z-index:100}
+.dropdown{position:absolute;top:45px;right:0;background:#1c100a;border:1px solid #b06534;border-radius:14px;padding:6px;min-width:145px;box-shadow:0 10px 25px rgba(0,0,0,.85);display:none;z-index:100}
 .dropdown.show{display:block}
-.drop-item{width:100%;padding:.6rem 1rem;border:none;border-radius:10px;background:transparent;color:#f5ebe0;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;cursor:pointer}
-.drop-item:hover{background:#8c4a27}
+.drop-item{width:100%;padding:.65rem 1rem;border:none;border-radius:10px;background:transparent;color:#f5ebe0;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;cursor:pointer}
+.drop-item:hover{background:linear-gradient(135deg,#8c4a27,#4a2310)}
 
 .gw{position:relative;display:inline-flex;border-radius:14px;padding:2.5px;overflow:hidden}
 .gw::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(transparent 60deg,#e09f67 140deg,#fff3e6 180deg,#8c4a27 240deg,transparent 320deg);opacity:0;transition:.3s;animation:spn 2s linear infinite}
@@ -40,14 +46,14 @@ h1{font-family:'Space Grotesk','Noto Sans Ethiopic',sans-serif;font-size:clamp(1
 .cd h2{font-family:'Space Grotesk','Noto Sans Ethiopic',sans-serif;font-size:1.3rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
 .grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.8rem}
 
-.post-card{background:rgba(16,9,6,.85);border:1px solid rgba(217,142,84,.3);border-left:4px solid #d98e54;border-radius:16px;padding:1.1rem;margin-bottom:1rem}
+.post-card{background:rgba(16,9,6,.88);border:1px solid rgba(217,142,84,.3);border-left:4px solid #d98e54;border-radius:16px;padding:1.15rem;margin-bottom:1rem}
 .post-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font-size:.82rem;color:#e09f67;font-weight:700}
 .grade-pill{background:rgba(217,142,84,.2);padding:3px 10px;border-radius:20px;border:1px solid rgba(217,142,84,.4)}
-.post-body{color:#f5ebe0;font-size:.96rem;margin-bottom:.8rem;white-space:pre-wrap}
-.post-img{width:100%;max-height:350px;object-fit:cover;border-radius:12px;margin-bottom:.8rem;border:1px solid rgba(217,142,84,.3)}
+.post-body{color:#f5ebe0;font-size:.98rem;margin-bottom:.8rem;white-space:pre-wrap}
+.post-img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:.8rem;border:1px solid rgba(217,142,84,.3)}
 
 .post-actions{display:flex;gap:10px;padding-top:.7rem;border-top:1px solid rgba(217,142,84,.2)}
-.act-btn{background:rgba(217,142,84,.1);border:1px solid rgba(217,142,84,.35);color:#f5ebe0;padding:.42rem .9rem;border-radius:50px;font-size:.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.act-btn{background:rgba(217,142,84,.1);border:1px solid rgba(217,142,84,.35);color:#f5ebe0;padding:.45rem .95rem;border-radius:50px;font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
 .act-btn:hover,.act-btn.liked{background:linear-gradient(135deg,#8c4a27,#592c16);border-color:#f3b582;color:#fff}
 
 .comments-area{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed rgba(217,142,84,.25);display:none}
@@ -57,8 +63,8 @@ h1{font-family:'Space Grotesk','Noto Sans Ethiopic',sans-serif;font-size:clamp(1
 .comment-form{display:flex;gap:8px}
 .comment-input{flex:1;padding:.5rem .85rem;border-radius:50px;background:#0d0806;border:1px solid rgba(217,142,84,.4);color:#fff;font-size:.85rem;outline:none}
 
-.empty-box{text-align:center;padding:2.2rem 1rem;background:rgba(13,8,6,.55);border:1.5px dashed rgba(217,142,84,.35);border-radius:18px;color:#d6c3b3}
-.empty-box svg{width:60px;height:60px;stroke:#d98e54;margin-bottom:.7rem;opacity:.85}
+.empty-box{text-align:center;padding:2.3rem 1rem;background:rgba(13,8,6,.55);border:1.5px dashed rgba(217,142,84,.35);border-radius:18px;color:#d6c3b3}
+.empty-box svg{width:62px;height:62px;stroke:#d98e54;margin-bottom:.7rem;opacity:.85}
 
 .overlay-page{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#090605,#24140c,#120a06);overflow-y:auto;display:none;padding:1.2rem 5% 3rem}
 .overlay-page.active{display:block}
@@ -69,10 +75,11 @@ h1{font-family:'Space Grotesk','Noto Sans Ethiopic',sans-serif;font-size:clamp(1
 .modal-backdrop{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1rem}
 .modal-backdrop.show{display:flex}
 .pin-card{background:#1a0f0a;border:1.5px solid #d98e54;border-radius:22px;padding:1.8rem 1.4rem;max-width:360px;width:100%;text-align:center}
-.pin-input{width:150px;text-align:center;letter-spacing:8px;font-size:1.5rem;font-weight:700;padding:.65rem;margin:.9rem auto;display:block;border-radius:12px;background:#0d0806;border:1.5px solid #d98e54;color:#f3c69f;outline:none}
+.pin-box{width:150px;text-align:center;letter-spacing:8px;font-size:1.5rem;font-weight:700;padding:.65rem;margin:.9rem auto;display:block;border-radius:12px;background:#0d0806;border:1.5px solid #d98e54;color:#f3c69f;outline:none}
 
 .composer-wrap{max-width:750px;margin:0 auto}
 select,textarea{width:100%;padding:.85rem 1rem;border-radius:14px;background:#0d0806;border:1px solid rgba(217,142,84,.4);color:#f5ebe0;font-family:inherit;font-size:.95rem;outline:none;margin-bottom:1rem}
+textarea{min-height:110px;resize:vertical}
 .media-tools{display:flex;gap:10px;margin-bottom:1rem}
 .preview-img-wrap{position:relative;display:none;margin-bottom:1rem}
 .preview-img-wrap img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;border:1px solid #d98e54}
@@ -84,7 +91,10 @@ svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stro
 </head>
 <body>
 
-<div class="bg"></div>
+<div class="bg">
+  <div class="sp p1"></div>
+  <div class="sp p2"></div>
+</div>
 
 <nav>
   <a href="#" class="logo">BURKA NONO</a>
@@ -92,27 +102,10 @@ svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stro
     <button type="button" class="nbtn active" onclick="setLanguage('om', this)">Afaan Oromoo</button>
     <button type="button" class="nbtn" onclick="setLanguage('am', this)">አማርኛ</button>
     <button type="button" class="nbtn" onclick="setLanguage('en', this)">English</button>
-    <button type="button" class="dots-btn" id="dotsBtn" onclick="toggleMenu(event)" aria-label="Menu">
+    <button type="button" class="dots-btn" onclick="toggleMenu(event)" aria-label="Menu">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
     </button>
     <div class="dropdown" id="dotsMenu">
       <button type="button" class="drop-item" onclick="openPinModal()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
         <span id="menuPostText">Post</span>
-      </button>
-    </div>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="box">
-    <div class="bdg" id="heroBadge">Mana Barumsaa Sadarkaa 2ffaa Burkaa Noonnoo</div>
-    <h1 id="heroTitle">Barnoota Qulqulluu fi <span class="gr">Odeeffannoo Ammayyaa</span></h1>
-    <p id="heroSub">Beeksisaalee, noototaafi odeeffannoo barattoota kutaa 9ffaa hanga 12ffaa asitti argattu.</p>
-  </div>
-</header>
-
-<section class="sec">
-  <div class="cd">
-    <h2>
-      <svg class="ico" style="color:#d98e54" viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
