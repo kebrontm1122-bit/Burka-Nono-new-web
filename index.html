@@ -1,111 +1,538 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Burka Nono Secondary School</title>
-<link href="https://googleapis.com" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:linear-gradient(135deg,#080504,#1f120b 45%,#3d2214 85%,#120906);color:#f5ebe0;font-family:'Plus Jakarta Sans','Noto Sans Ethiopic',sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
-.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background-image:radial-gradient(rgba(217,142,84,.12) 1px,transparent 1px);background-size:32px 32px}
-.sp{position:absolute;border-radius:50%;animation:fl 6s ease-in-out infinite alternate}
-.p1{width:110px;height:110px;top:10%;right:5%;background:radial-gradient(circle at 30% 30%,#f3c69f,#8c4a27 55%,#140b07 92%);opacity:.55}
-.p2{width:140px;height:140px;bottom:8%;left:4%;background:radial-gradient(circle at 30% 30%,#e09f67,#592c16 55%,#0d0806 92%);opacity:.5;animation-delay:-2.5s}
-@keyframes fl{0%{transform:translateY(0)}100%{transform:translateY(-24px)}}
-
-nav,header,section,footer{position:relative;z-index:2}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:.85rem 5%;background:rgba(13,8,6,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(217,142,84,.3)}
-.logo{font-family:'Space Grotesk',sans-serif;font-size:1.3rem;font-weight:700;text-decoration:none;background:linear-gradient(90deg,#f5ebe0,#e09f67,#b06534);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.nav-right{display:flex;align-items:center;gap:6px;position:relative}
-.nbtn{padding:.38rem .72rem;border-radius:50px;background:rgba(217,142,84,.12);border:1px solid rgba(217,142,84,.4);color:#f5ebe0;font-size:.78rem;font-weight:700;cursor:pointer;transition:.2s}
-.nbtn.active,.nbtn:hover{background:linear-gradient(135deg,#b06534,#6e3919);border-color:#f3b582;color:#fff;box-shadow:0 0 12px rgba(217,142,84,.55)}
-
-.dots-btn{width:36px;height:36px;border-radius:50%;background:rgba(217,142,84,.15);border:1px solid rgba(217,142,84,.45);color:#f5ebe0;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.dropdown{position:absolute;top:45px;right:0;background:#1c100a;border:1px solid #b06534;border-radius:14px;padding:6px;min-width:145px;box-shadow:0 10px 25px rgba(0,0,0,.85);display:none;z-index:100}
-.dropdown.show{display:block}
-.drop-item{width:100%;padding:.65rem 1rem;border:none;border-radius:10px;background:transparent;color:#f5ebe0;font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:8px;cursor:pointer}
-.drop-item:hover{background:linear-gradient(135deg,#8c4a27,#4a2310)}
-
-.gw{position:relative;display:inline-flex;border-radius:14px;padding:2.5px;overflow:hidden}
-.gw::before{content:"";position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(transparent 60deg,#e09f67 140deg,#fff3e6 180deg,#8c4a27 240deg,transparent 320deg);opacity:0;transition:.3s;animation:spn 2s linear infinite}
-.gw:hover::before,.gw:active::before,.gw.active::before{opacity:1}
-@keyframes spn{100%{transform:rotate(360deg)}}
-.btn{position:relative;z-index:1;width:100%;padding:.78rem 1.2rem;border-radius:11px;font-weight:700;font-size:.92rem;border:none;cursor:pointer;color:#f5ebe0;background:rgba(20,11,7,.95);display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.b1{background:linear-gradient(135deg,#8c4a27,#4a2310);color:#fff}
-
-.hero{padding:2.2rem 5% 1rem;max-width:900px;margin:0 auto}
-.box{background:rgba(255,235,220,.05);backdrop-filter:blur(14px);border:1.5px solid rgba(217,142,84,.4);border-radius:24px;padding:2rem 1.4rem;text-align:center}
-.bdg{display:inline-block;padding:.32rem .95rem;border-radius:50px;background:rgba(217,142,84,.16);border:1px solid #d98e54;color:#f3c69f;font-size:.82rem;font-weight:700;margin-bottom:.8rem}
-h1{font-family:'Space Grotesk','Noto Sans Ethiopic',sans-serif;font-size:clamp(1.6rem,4.5vw,2.5rem);line-height:1.25;margin-bottom:.6rem}
-.gr{background:linear-gradient(90deg,#f3c69f,#fff,#c4743e);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#d6c3b3;max-width:560px;margin:0 auto}
-
-.sec{padding:1.2rem 5%;max-width:900px;margin:0 auto}
-.cd{background:rgba(255,235,220,.05);backdrop-filter:blur(12px);border:1px solid rgba(217,142,84,.28);border-radius:22px;padding:1.5rem;margin-bottom:1.4rem}
-.cd h2{font-family:'Space Grotesk','Noto Sans Ethiopic',sans-serif;font-size:1.3rem;margin-bottom:1rem;display:flex;align-items:center;gap:8px}
-.grade-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:.8rem}
-
-.post-card{background:rgba(16,9,6,.88);border:1px solid rgba(217,142,84,.3);border-left:4px solid #d98e54;border-radius:16px;padding:1.15rem;margin-bottom:1rem}
-.post-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem;font-size:.82rem;color:#e09f67;font-weight:700}
-.grade-pill{background:rgba(217,142,84,.2);padding:3px 10px;border-radius:20px;border:1px solid rgba(217,142,84,.4)}
-.post-body{color:#f5ebe0;font-size:.98rem;margin-bottom:.8rem;white-space:pre-wrap}
-.post-img{width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:.8rem;border:1px solid rgba(217,142,84,.3)}
-
-.post-actions{display:flex;gap:10px;padding-top:.7rem;border-top:1px solid rgba(217,142,84,.2)}
-.act-btn{background:rgba(217,142,84,.1);border:1px solid rgba(217,142,84,.35);color:#f5ebe0;padding:.45rem .95rem;border-radius:50px;font-size:.85rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
-.act-btn:hover,.act-btn.liked{background:linear-gradient(135deg,#8c4a27,#592c16);border-color:#f3b582;color:#fff}
-
-.comments-area{margin-top:.8rem;padding-top:.7rem;border-top:1px dashed rgba(217,142,84,.25);display:none}
-.comments-area.open{display:block}
-.comment-list{display:flex;flex-direction:column;gap:6px;margin-bottom:.7rem;max-height:160px;overflow-y:auto}
-.comment-item{background:rgba(255,255,255,.06);padding:.45rem .8rem;border-radius:10px;font-size:.85rem}
-.comment-form{display:flex;gap:8px}
-.comment-input{flex:1;padding:.5rem .85rem;border-radius:50px;background:#0d0806;border:1px solid rgba(217,142,84,.4);color:#fff;font-size:.85rem;outline:none}
-
-.empty-box{text-align:center;padding:2.3rem 1rem;background:rgba(13,8,6,.55);border:1.5px dashed rgba(217,142,84,.35);border-radius:18px;color:#d6c3b3}
-.empty-box svg{width:62px;height:62px;stroke:#d98e54;margin-bottom:.7rem;opacity:.85}
-
-.overlay-page{position:fixed;inset:0;z-index:200;background:linear-gradient(135deg,#090605,#24140c,#120a06);overflow-y:auto;display:none;padding:1.2rem 5% 3rem}
-.overlay-page.active{display:block}
-.top-bar{max-width:850px;margin:0 auto 1.4rem;display:flex;align-items:center;gap:12px;padding-bottom:.8rem;border-bottom:1px solid rgba(217,142,84,.3)}
-.back-btn{width:40px;height:40px;border-radius:50%;background:rgba(217,142,84,.18);border:1px solid #d98e54;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.back-btn:hover{background:#8c4a27}
-
-.modal-backdrop{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.85);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1rem}
-.modal-backdrop.show{display:flex}
-.pin-card{background:#1a0f0a;border:1.5px solid #d98e54;border-radius:22px;padding:1.8rem 1.4rem;max-width:360px;width:100%;text-align:center}
-.pin-box{width:150px;text-align:center;letter-spacing:8px;font-size:1.5rem;font-weight:700;padding:.65rem;margin:.9rem auto;display:block;border-radius:12px;background:#0d0806;border:1.5px solid #d98e54;color:#f3c69f;outline:none}
-
-.composer-wrap{max-width:750px;margin:0 auto}
-select,textarea{width:100%;padding:.85rem 1rem;border-radius:14px;background:#0d0806;border:1px solid rgba(217,142,84,.4);color:#f5ebe0;font-family:inherit;font-size:.95rem;outline:none;margin-bottom:1rem}
-textarea{min-height:110px;resize:vertical}
-.media-tools{display:flex;gap:10px;margin-bottom:1rem}
-.preview-img-wrap{position:relative;display:none;margin-bottom:1rem}
-.preview-img-wrap img{width:100%;max-height:260px;object-fit:cover;border-radius:14px;border:1px solid #d98e54}
-.remove-img{position:absolute;top:10px;right:10px;background:rgba(0,0,0,.8);color:#fff;border:1px solid #f87171;border-radius:50px;padding:4px 12px;cursor:pointer;font-size:.8rem}
-.alert-msg{padding:.75rem;border-radius:12px;font-size:.88rem;font-weight:600;margin-top:.8rem;display:none;text-align:center;background:rgba(220,38,38,.2);border:1px solid #f87171;color:#fecaca}
-footer{text-align:center;padding:1.4rem;color:#a89586;font-size:.85rem;border-top:1px solid rgba(217,142,84,.2);margin-top:2rem}
-svg.ico{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120906">
+  <meta name="description" content="Announcements and updates from Burka Nono Secondary School.">
+  <title>Burka Nono Secondary School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Ethiopic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #100906;
+      --panel: rgba(255, 235, 220, .055);
+      --panel-dark: #1b100a;
+      --text: #f5ebe0;
+      --muted: #d6c3b3;
+      --accent: #d98e54;
+      --accent-light: #f3c69f;
+      --border: rgba(217, 142, 84, .32);
+      --danger: #fca5a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: var(--text);
+      background: linear-gradient(135deg, #080504, #1f120b 45%, #3d2214 85%, #120906);
+      font-family: "Plus Jakarta Sans", "Noto Sans Ethiopic", sans-serif;
+      line-height: 1.6;
+    }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .bg-pattern {
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(217,142,84,.12) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .orb { position: absolute; border-radius: 50%; filter: blur(.2px); animation: float 6s ease-in-out infinite alternate; }
+    .orb.one { width: 110px; height: 110px; top: 12%; right: 5%; opacity: .5; background: radial-gradient(circle at 30% 30%, #f3c69f, #8c4a27 55%, #140b07 92%); }
+    .orb.two { width: 140px; height: 140px; bottom: 8%; left: 4%; opacity: .45; animation-delay: -2.5s; background: radial-gradient(circle at 30% 30%, #e09f67, #592c16 55%, #0d0806 92%); }
+    @keyframes float { to { transform: translateY(-22px); } }
+    nav, header, main, footer { position: relative; z-index: 1; }
+    nav {
+      position: sticky; top: 0; z-index: 20; display: flex; align-items: center;
+      justify-content: space-between; gap: 14px; padding: .8rem 5%;
+      background: rgba(13,8,6,.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .logo { color: var(--accent-light); font: 700 1.18rem "Space Grotesk", sans-serif; text-decoration: none; letter-spacing: .04em; white-space: nowrap; }
+    .nav-right { display: flex; align-items: center; gap: 6px; position: relative; }
+    .lang-btn, .dots-btn, .grade-btn, .action-btn, .back-btn {
+      color: var(--text); background: rgba(217,142,84,.12); border: 1px solid rgba(217,142,84,.4);
+      transition: background .2s, border-color .2s, transform .2s;
+    }
+    .lang-btn { padding: .38rem .68rem; border-radius: 50px; font-size: .76rem; font-weight: 700; }
+    .lang-btn.active, .lang-btn:hover, .grade-btn.active, .grade-btn:hover, .action-btn:hover {
+      background: linear-gradient(135deg, #8c4a27, #4a2310); border-color: var(--accent-light); color: #fff;
+    }
+    .dots-btn { width: 36px; height: 36px; border-radius: 50%; font-size: 1.25rem; line-height: 1; }
+    .dropdown {
+      position: absolute; top: 44px; right: 0; min-width: 150px; padding: 6px;
+      border: 1px solid var(--accent); border-radius: 14px; background: #1c100a;
+      box-shadow: 0 10px 25px rgba(0,0,0,.65); display: none;
+    }
+    .dropdown.show { display: block; }
+    .drop-item { width: 100%; padding: .65rem .85rem; border: 0; border-radius: 9px; background: transparent; color: var(--text); text-align: left; font-weight: 700; }
+    .drop-item:hover { background: #542b16; }
+    .hero { width: min(900px, 90%); margin: 2rem auto 1rem; }
+    .hero-box, .panel {
+      background: var(--panel); backdrop-filter: blur(12px); border: 1px solid var(--border); border-radius: 22px;
+    }
+    .hero-box { padding: 2rem 1.4rem; text-align: center; }
+    .eyebrow { display: inline-block; margin-bottom: .8rem; padding: .3rem .9rem; border-radius: 50px; color: var(--accent-light); background: rgba(217,142,84,.15); border: 1px solid var(--accent); font-size: .82rem; font-weight: 700; }
+    h1, h2, h3 { font-family: "Space Grotesk", "Noto Sans Ethiopic", sans-serif; }
+    h1 { margin-bottom: .65rem; font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.2; }
+    .gradient-text { background: linear-gradient(90deg, #f3c69f, #fff, #c4743e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .hero p { max-width: 600px; margin: 0 auto; color: var(--muted); }
+    main { width: min(900px, 90%); margin: 0 auto; }
+    .panel { margin: 1.2rem 0; padding: 1.35rem; }
+    .panel h2 { display: flex; align-items: center; gap: 9px; margin-bottom: .9rem; font-size: 1.25rem; }
+    .grade-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(105px, 1fr)); gap: .65rem; }
+    .grade-btn { padding: .7rem .8rem; border-radius: 13px; font-weight: 700; }
+    .post-card { margin: 0 0 1rem; padding: 1.1rem; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 16px; background: rgba(16,9,6,.88); }
+    .post-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-bottom: .65rem; color: #e09f67; font-size: .82rem; font-weight: 700; }
+    .grade-pill { padding: 2px 10px; border: 1px solid var(--border); border-radius: 20px; background: rgba(217,142,84,.16); }
+    .post-body { margin-bottom: .8rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .post-img { display: block; width: 100%; max-height: 360px; margin: .2rem 0 .8rem; border: 1px solid var(--border); border-radius: 12px; object-fit: contain; background: #0d0806; }
+    .post-actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: .7rem; border-top: 1px solid rgba(217,142,84,.2); }
+    .action-btn { padding: .42rem .85rem; border-radius: 50px; font-size: .84rem; font-weight: 700; }
+    .action-btn.liked { background: linear-gradient(135deg, #8c4a27, #592c16); border-color: var(--accent-light); }
+    .comments-area { display: none; margin-top: .8rem; padding-top: .75rem; border-top: 1px dashed rgba(217,142,84,.25); }
+    .comments-area.open { display: block; }
+    .comment-list { display: grid; gap: 6px; max-height: 180px; overflow-y: auto; margin-bottom: .7rem; }
+    .comment-item { padding: .45rem .75rem; border-radius: 10px; background: rgba(255,255,255,.06); font-size: .86rem; overflow-wrap: anywhere; }
+    .comment-form { display: flex; gap: 8px; }
+    .comment-input { flex: 1; min-width: 0; padding: .55rem .85rem; border: 1px solid var(--border); border-radius: 50px; outline: none; background: #0d0806; color: #fff; }
+    .empty-box { padding: 2.2rem 1rem; border: 1.5px dashed var(--border); border-radius: 18px; color: var(--muted); text-align: center; background: rgba(13,8,6,.45); }
+    footer { margin-top: 2rem; padding: 1.3rem 5%; border-top: 1px solid rgba(217,142,84,.2); color: #a89586; text-align: center; font-size: .84rem; }
+    .overlay { position: fixed; inset: 0; z-index: 40; display: none; overflow-y: auto; padding: 1.2rem 5% 3rem; background: linear-gradient(135deg, #090605, #24140c, #120a06); }
+    .overlay.show { display: block; }
+    .overlay-inner { width: min(680px, 100%); margin: 0 auto; }
+    .overlay-top { display: flex; align-items: center; gap: 12px; margin-bottom: 1.4rem; padding-bottom: .8rem; border-bottom: 1px solid var(--border); }
+    .back-btn { width: 40px; height: 40px; border-radius: 50%; font-size: 1.15rem; }
+    .form-card { padding: 1.4rem; border: 1px solid var(--accent); border-radius: 20px; background: #1a0f0a; }
+    label { display: block; margin: .2rem 0 .4rem; color: var(--accent-light); font-size: .9rem; font-weight: 700; }
+    .form-control { width: 100%; margin-bottom: 1rem; padding: .78rem .9rem; border: 1px solid var(--border); border-radius: 12px; outline: none; background: #0d0806; color: var(--text); }
+    textarea.form-control { min-height: 130px; resize: vertical; }
+    .primary-btn { width: 100%; padding: .8rem 1rem; border: 0; border-radius: 12px; background: linear-gradient(135deg, #8c4a27, #4a2310); color: white; font-weight: 800; }
+    .primary-btn:hover { filter: brightness(1.15); }
+    .preview-wrap { display: none; position: relative; margin-bottom: 1rem; }
+    .preview-wrap img { display: block; width: 100%; max-height: 250px; border: 1px solid var(--accent); border-radius: 12px; object-fit: contain; }
+    .remove-image { margin-top: .4rem; border: 1px solid #a94444; border-radius: 30px; padding: .3rem .7rem; background: transparent; color: #fecaca; }
+    .error-msg { display: none; margin: .7rem 0; padding: .65rem; border: 1px solid #b45353; border-radius: 10px; background: rgba(220,38,38,.15); color: var(--danger); font-size: .88rem; }
+    .error-msg.show { display: block; }
+    .pin-box { width: 100%; text-align: center; letter-spacing: .35em; font-size: 1.25rem; }
+    @media (max-width: 650px) {
+      nav { align-items: flex-start; }
+      .nav-right { flex-wrap: wrap; justify-content: flex-end; }
+      .lang-btn { padding: .34rem .5rem; font-size: .68rem; }
+      .logo { padding-top: .35rem; font-size: 1rem; }
+      .hero-box { padding: 1.6rem 1rem; }
+      .panel { padding: 1rem; }
+      .comment-form { flex-direction: column; }
+    }
+  </style>
 </head>
 <body>
+  <div class="bg-pattern" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div></div>
 
-<div class="bg">
-  <div class="sp p1"></div>
-  <div class="sp p2"></div>
-</div>
+  <nav>
+    <a class="logo" href="#top">BURKA NONO</a>
+    <div class="nav-right">
+      <button class="lang-btn active" type="button" data-language="om" onclick="setLanguage('om')">Afaan Oromoo</button>
+      <button class="lang-btn" type="button" data-language="am" onclick="setLanguage('am')">አማርኛ</button>
+      <button class="lang-btn" type="button" data-language="en" onclick="setLanguage('en')">English</button>
+      <button class="dots-btn" type="button" onclick="toggleMenu(event)" aria-label="Open menu" aria-expanded="false">⋮</button>
+      <div class="dropdown" id="dotsMenu">
+        <button class="drop-item" type="button" onclick="openPinModal()" data-i18n="postButton">＋ Post</button>
+      </div>
+    </div>
+  </nav>
 
-<nav>
-  <a href="#" class="logo">BURKA NONO</a>
-  <div class="nav-right">
-    <button type="button" class="nbtn active" onclick="setLanguage('om', this)">Afaan Oromoo</button>
-    <button type="button" class="nbtn" onclick="setLanguage('am', this)">አማርኛ</button>
-    <button type="button" class="nbtn" onclick="setLanguage('en', this)">English</button>
-    <button type="button" class="dots-btn" onclick="toggleMenu(event)" aria-label="Menu">
-      <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="12" cy="19" r="1.5"/></svg>
-    </button>
-    <div class="dropdown" id="dotsMenu">
-      <button type="button" class="drop-item" onclick="openPinModal()">
-        <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
-        <span id="menuPostText">Post</span>
+  <header class="hero" id="top">
+    <div class="hero-box">
+      <span class="eyebrow" data-i18n="welcomeBadge">Welcome to our school</span>
+      <h1><span class="gradient-text">Burka Nono</span><br><span data-i18n="schoolTitle">Secondary School</span></h1>
+      <p data-i18n="intro">A place to learn, grow, share announcements, and build a brighter future together.</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="gradesTitle">
+      <h2 id="gradesTitle">🎓 <span data-i18n="gradesHeading">Choose a grade</span></h2>
+      <div class="grade-list" id="gradeButtons">
+        <button class="grade-btn active" type="button" data-grade="All" onclick="selectGrade('All')" data-i18n="allGrades">All grades</button>
+        <button class="grade-btn" type="button" data-grade="9" onclick="selectGrade('9')">Grade 9</button>
+        <button class="grade-btn" type="button" data-grade="10" onclick="selectGrade('10')">Grade 10</button>
+        <button class="grade-btn" type="button" data-grade="11" onclick="selectGrade('11')">Grade 11</button>
+        <button class="grade-btn" type="button" data-grade="12" onclick="selectGrade('12')">Grade 12</button>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="feedTitle">
+      <h2 id="feedTitle">📢 <span data-i18n="feedHeading">School announcements</span></h2>
+      <div id="feedContainer" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer><span data-i18n="footerText">Burka Nono Secondary School · Learning together, achieving together.</span></footer>
+
+  <!-- The PIN is a demonstration gate only. It is not secure authentication. -->
+  <section class="overlay" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="overlay-inner">
+      <div class="overlay-top">
+        <button class="back-btn" type="button" onclick="closeOverlay('pinModal')" aria-label="Go back">←</button>
+        <h2 id="pinTitle" data-i18n="adminTitle">Admin access</h2>
+      </div>
+      <div class="form-card">
+        <p data-i18n="pinPrompt">Enter the demo PIN to open the post form.</p>
+        <form id="pinForm">
+          <label for="pinInput" data-i18n="pinLabel">PIN</label>
+          <input class="form-control pin-box" id="pinInput" type="password" inputmode="numeric" maxlength="8" autocomplete="off" required>
+          <p class="error-msg" id="pinError" role="alert"></p>
+          <button class="primary-btn" type="submit" data-i18n="continueButton">Continue</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="overlay" id="composeModal" role="dialog" aria-modal="true" aria-labelledby="composeTitle">
+    <div class="overlay-inner">
+      <div class="overlay-top">
+        <button class="back-btn" type="button" onclick="closeOverlay('composeModal')" aria-label="Go back">←</button>
+        <h2 id="composeTitle" data-i18n="composeTitle">Create a school post</h2>
+      </div>
+      <div class="form-card">
+        <form id="postForm">
+          <label for="postGrade" data-i18n="gradeLabel">Choose grade</label>
+          <select class="form-control" id="postGrade" required>
+            <option value="All" data-i18n="allGrades">All grades</option>
+            <option value="9">Grade 9</option>
+            <option value="10">Grade 10</option>
+            <option value="11">Grade 11</option>
+            <option value="12">Grade 12</option>
+          </select>
+          <label for="postText" data-i18n="messageLabel">Announcement</label>
+          <textarea class="form-control" id="postText" maxlength="3000" required></textarea>
+          <label for="postImage" data-i18n="imageLabel">Add an image (optional)</label>
+          <input class="form-control" id="postImage" type="file" accept="image/*">
+          <div class="preview-wrap" id="previewWrap">
+            <img id="imagePreview" alt="Selected image preview">
+            <button class="remove-image" id="removeImage" type="button" data-i18n="removeImage">Remove image</button>
+          </div>
+          <p class="error-msg" id="postError" role="alert"></p>
+          <button class="primary-btn" type="submit" data-i18n="publishButton">Publish post</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    'use strict';
+
+    // Demo PIN: change this for local testing. A PIN stored in front-end code
+    // can be viewed by visitors; real admin access needs a server-side login.
+    const DEMO_POST_PIN = '1234';
+    const STORAGE_KEY = 'burkaNonoSchoolPosts_v1';
+    const translations = {
+      om: {
+        welcomeBadge: 'Baga nagaan dhuftan', schoolTitle: 'Mana Barumsaa Sadarkaa Lammaffaa',
+        intro: 'Bakka itti barannu, guddannu, odeeffannoo waliif qoodnu, fi egeree gaarii waliin ijaarru.',
+        gradesHeading: 'Kutaa filadhu', allGrades: 'Kutaalee hunda', feedHeading: 'Beeksisa mana barumsaa',
+        footerText: 'Mana Barumsaa Burka Nono · Waliin baranna, waliin milkoofna.', postButton: '＋ Maxxansi',
+        adminTitle: 'Seensa bulchaa', pinPrompt: 'PIN yaalii galchiitii foormii maxxansaa bani.', pinLabel: 'PIN',
+        continueButton: 'Itti fufi', composeTitle: 'Beeksisa haaraa maxxansi', gradeLabel: 'Kutaa filadhu',
+        messageLabel: 'Beeksisa', imageLabel: 'Suuraa dabali (dirqama miti)', removeImage: 'Suuraa haqii',
+        publishButton: 'Maxxansi', empty: 'Ammaaf beeksisni hin jiru.', emptyGrade: 'Kutaa kanaaf beeksisni hin jiru.',
+        like: 'Jaalladhe', liked: 'Jaallatame', comments: 'Yaada', commentPlaceholder: 'Yaada kee barreessi…',
+        send: 'Ergi', pinWrong: 'PIN sirrii miti.', postRequired: 'Maaloo beeksisa barreessi.',
+        imageTooLarge: 'Suuraan baay’ee guddaa dha. Suuraa 1 MB gadi ta’e filadhu.',
+        imageReadError: 'Suuraa dubbisuun hin danda’amne.', commentRequired: 'Maaloo yaada barreessi.',
+        postSaved: 'Beeksisni maxxanfameera.', dateLocale: 'om-ET'
+      },
+      am: {
+        welcomeBadge: 'እንኳን ወደ ትምህርት ቤታችን በደህና መጡ', schoolTitle: 'ሁለተኛ ደረጃ ትምህርት ቤት',
+        intro: 'አብረን የምንማርበት፣ የምናድግበት፣ መረጃ የምንካፈልበት እና የተሻለ ወደፊት የምንገነባበት ቦታ።',
+        gradesHeading: 'ክፍል ይምረጡ', allGrades: 'ሁሉም ክፍሎች', feedHeading: 'የትምህርት ቤት ማስታወቂያዎች',
+        footerText: 'ቡርካ ኖኖ ሁለተኛ ደረጃ ትምህርት ቤት · አብረን እንማራለን፣ አብረን እናሳካለን።',
+        postButton: '＋ ልጥፍ', adminTitle: 'የአስተዳዳሪ መግቢያ', pinPrompt: 'የሙከራ PIN ቁጥሩን ያስገቡ።',
+        pinLabel: 'PIN', continueButton: 'ቀጥል', composeTitle: 'አዲስ ማስታወቂያ ይፍጠሩ', gradeLabel: 'ክፍል ይምረጡ',
+        messageLabel: 'ማስታወቂያ', imageLabel: 'ምስል ያክሉ (አማራጭ)', removeImage: 'ምስሉን አስወግድ',
+        publishButton: 'አትም', empty: 'ለአሁኑ ማስታወቂያ የለም።', emptyGrade: 'ለዚህ ክፍል ማስታወቂያ የለም።',
+        like: 'ወደድኩት', liked: 'ወደድኩት', comments: 'አስተያየቶች', commentPlaceholder: 'አስተያየት ይጻፉ…',
+        send: 'ላክ', pinWrong: 'የገባው PIN ትክክል አይደለም።', postRequired: 'እባክዎ ማስታወቂያ ይጻፉ።',
+        imageTooLarge: 'ምስሉ በጣም ትልቅ ነው። ከ1 MB ያነሰ ምስል ይምረጡ።',
+        imageReadError: 'ምስሉን ማንበብ አልተቻለም።', commentRequired: 'እባክዎ አስተያየት ይጻፉ።',
+        postSaved: 'ማስታወቂያው ታትሟል።', dateLocale: 'am-ET'
+      },
+      en: {
+        welcomeBadge: 'Welcome to our school', schoolTitle: 'Secondary School',
+        intro: 'A place to learn, grow, share announcements, and build a brighter future together.',
+        gradesHeading: 'Choose a grade', allGrades: 'All grades', feedHeading: 'School announcements',
+        footerText: 'Burka Nono Secondary School · Learning together, achieving together.', postButton: '＋ Post',
+        adminTitle: 'Admin access', pinPrompt: 'Enter the demo PIN to open the post form.', pinLabel: 'PIN',
+        continueButton: 'Continue', composeTitle: 'Create a school post', gradeLabel: 'Choose grade',
+        messageLabel: 'Announcement', imageLabel: 'Add an image (optional)', removeImage: 'Remove image',
+        publishButton: 'Publish post', empty: 'There are no announcements yet.', emptyGrade: 'There are no announcements for this grade.',
+        like: 'Like', liked: 'Liked', comments: 'Comments', commentPlaceholder: 'Write a comment…', send: 'Send',
+        pinWrong: 'The PIN is incorrect.', postRequired: 'Please write an announcement.',
+        imageTooLarge: 'That image is too large. Choose an image under 1 MB.',
+        imageReadError: 'The image could not be read.', commentRequired: 'Please write a comment.',
+        postSaved: 'Your post has been published.', dateLocale: 'en-ET'
+      }
+    };
+
+    let currentLanguage = 'om';
+    let selectedGrade = 'All';
+    let selectedImageData = '';
+    let openComments = new Set();
+    let posts = loadPosts();
+
+    function t(key) { return translations[currentLanguage][key] || translations.en[key] || key; }
+
+    function loadPosts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch (error) {
+        console.warn('Could not load saved school posts:', error);
+        return [];
+      }
+    }
+
+    function savePosts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      } catch (error) {
+        alert('Could not save this post. Your browser storage may be full. Try removing the image.');
+        console.error('Could not save school posts:', error);
+      }
+    }
+
+    function escapeHTML(value) {
+      return String(value ?? '').replace(/[&<>"']/g, function (character) {
+        const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+        return entities[character];
+      });
+    }
+
+    function setLanguage(language) {
+      if (!translations[language]) return;
+      currentLanguage = language;
+      document.documentElement.lang = language === 'om' ? 'om' : language;
+      document.querySelectorAll('[data-i18n]').forEach(function (element) {
+        const key = element.dataset.i18n;
+        if (translations[language][key]) element.textContent = translations[language][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (button) {
+        button.classList.toggle('active', button.dataset.language === language);
+      });
+      renderFeed();
+    }
+
+    function toggleMenu(event) {
+      event.stopPropagation();
+      const menu = document.getElementById('dotsMenu');
+      const button = document.querySelector('.dots-btn');
+      const willOpen = !menu.classList.contains('show');
+      menu.classList.toggle('show', willOpen);
+      button.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    document.addEventListener('click', function (event) {
+      const menu = document.getElementById('dotsMenu');
+      if (!event.target.closest('.nav-right')) {
+        menu.classList.remove('show');
+        document.querySelector('.dots-btn').setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    function openPinModal() {
+      document.getElementById('dotsMenu').classList.remove('show');
+      document.getElementById('pinError').classList.remove('show');
+      document.getElementById('pinInput').value = '';
+      showOverlay('pinModal');
+      document.getElementById('pinInput').focus();
+    }
+
+    function showOverlay(id) {
+      document.getElementById(id).classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOverlay(id) {
+      document.getElementById(id).classList.remove('show');
+      const anyOpen = document.querySelector('.overlay.show');
+      document.body.style.overflow = anyOpen ? 'hidden' : '';
+    }
+
+    function selectGrade(grade) {
+      selectedGrade = grade;
+      document.querySelectorAll('.grade-btn').forEach(function (button) {
+        button.classList.toggle('active', button.dataset.grade === grade);
+      });
+      renderFeed();
+    }
+
+    function formatDate(dateString) {
+      const date = new Date(dateString);
+      if (Number.isNaN(date.getTime())) return '';
+      try {
+        return new Intl.DateTimeFormat(translations[currentLanguage].dateLocale, {
+          dateStyle: 'medium', timeStyle: 'short'
+        }).format(date);
+      } catch (error) {
+        return date.toLocaleString();
+      }
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feedContainer');
+      const filteredPosts = posts
+        .filter(function (post) { return selectedGrade === 'All' || post.grade === selectedGrade || post.grade === 'All'; })
+        .slice()
+        .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
+
+      if (filteredPosts.length === 0) {
+        const message = posts.length === 0 ? t('empty') : t('emptyGrade');
+        container.innerHTML = '<div class="empty-box">📭<br>' + escapeHTML(message) + '</div>';
+        return;
+      }
+
+      container.innerHTML = filteredPosts.map(function (post) {
+        const likes = Array.isArray(post.likes) ? post.likes : [];
+        const comments = Array.isArray(post.comments) ? post.comments : [];
+        const liked = likes.includes('this-browser');
+        const isCommentsOpen = openComments.has(post.id);
+        const safeImage = typeof post.image === 'string' && post.image.startsWith('data:image/') ? post.image : '';
+        const gradeLabel = post.grade === 'All' ? t('allGrades') : 'Grade ' + escapeHTML(post.grade);
+        const commentHtml = comments.map(function (comment) {
+          return '<div class="comment-item">' + escapeHTML(comment.text) + '</div>';
+        }).join('');
+
+        return '<article class="post-card" data-post-id="' + escapeHTML(post.id) + '">' +
+          '<div class="post-header"><span>' + escapeHTML(formatDate(post.createdAt)) + '</span><span class="grade-pill">' + gradeLabel + '</span></div>' +
+          '<div class="post-body">' + escapeHTML(post.text) + '</div>' +
+          (safeImage ? '<img class="post-img" src="' + escapeHTML(safeImage) + '" alt="School announcement image" loading="lazy">' : '') +
+          '<div class="post-actions">' +
+            '<button class="action-btn ' + (liked ? 'liked' : '') + '" type="button" data-action="like" data-id="' + escapeHTML(post.id) + '">♥ ' + escapeHTML(liked ? t('liked') : t('like')) + ' (' + likes.length + ')</button>' +
+            '<button class="action-btn" type="button" data-action="comments" data-id="' + escapeHTML(post.id) + '">💬 ' + escapeHTML(t('comments')) + ' (' + comments.length + ')</button>' +
+          '</div>' +
+          '<div class="comments-area ' + (isCommentsOpen ? 'open' : '') + '">' +
+            '<div class="comment-list">' + (commentHtml || '<div class="comment-item">—</div>') + '</div>' +
+            '<form class="comment-form" data-comment-form="' + escapeHTML(post.id) + '">' +
+              '<input class="comment-input" name="comment" maxlength="500" placeholder="' + escapeHTML(t('commentPlaceholder')) + '" aria-label="' + escapeHTML(t('commentPlaceholder')) + '" required>' +
+              '<button class="action-btn" type="submit">' + escapeHTML(t('send')) + '</button>' +
+            '</form>' +
+          '</div>' +
+        '</article>';
+      }).join('');
+    }
+
+    document.getElementById('feedContainer').addEventListener('click', function (event) {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const post = posts.find(function (item) { return item.id === button.dataset.id; });
+      if (!post) return;
+      if (button.dataset.action === 'like') {
+        if (!Array.isArray(post.likes)) post.likes = [];
+        const index = post.likes.indexOf('this-browser');
+        if (index >= 0) post.likes.splice(index, 1);
+        else post.likes.push('this-browser');
+        savePosts();
+        renderFeed();
+      } else if (button.dataset.action === 'comments') {
+        if (openComments.has(post.id)) openComments.delete(post.id);
+        else openComments.add(post.id);
+        renderFeed();
+      }
+    });
+
+    document.getElementById('feedContainer').addEventListener('submit', function (event) {
+      const form = event.target.closest('form[data-comment-form]');
+      if (!form) return;
+      event.preventDefault();
+      const post = posts.find(function (item) { return item.id === form.dataset.commentForm; });
+      const input = form.elements.comment;
+      const text = input.value.trim();
+      if (!post || !text) return;
+      if (!Array.isArray(post.comments)) post.comments = [];
+      post.comments.push({ text: text, createdAt: new Date().toISOString() });
+      openComments.add(post.id);
+      savePosts();
+      renderFeed();
+    });
+
+    document.getElementById('pinForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const enteredPin = document.getElementById('pinInput').value;
+      const error = document.getElementById('pinError');
+      if (enteredPin !== DEMO_POST_PIN) {
+        error.textContent = t('pinWrong');
+        error.classList.add('show');
+        return;
+      }
+      closeOverlay('pinModal');
+      document.getElementById('postForm').reset();
+      clearSelectedImage();
+      document.getElementById('postError').classList.remove('show');
+      showOverlay('composeModal');
+    });
+
+    function clearSelectedImage() {
+      selectedImageData = '';
+      document.getElementById('postImage').value = '';
+      document.getElementById('imagePreview').removeAttribute('src');
+      document.getElementById('previewWrap').style.display = 'none';
+    }
+
+    document.getElementById('postImage').addEventListener('change', function (event) {
+      const file = event.target.files && event.target.files[0];
+      const error = document.getElementById('postError');
+      error.classList.remove('show');
+      if (!file) { clearSelectedImage(); return; }
+      if (!file.type.startsWith('image/')) {
+        error.textContent = t('imageReadError'); error.classList.add('show'); clearSelectedImage(); return;
+      }
+      if (file.size > 1024 * 1024) {
+        error.textContent = t('imageTooLarge'); error.classList.add('show'); clearSelectedImage(); return;
+      }
+      const reader = new FileReader();
+      reader.onload = function () {
+        selectedImageData = String(reader.result || '');
+        document.getElementById('imagePreview').src = selectedImageData;
+        document.getElementById('previewWrap').style.display = 'block';
+      };
+      reader.onerror = function () {
+        error.textContent = t('imageReadError'); error.classList.add('show'); clearSelectedImage();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('removeImage').addEventListener('click', clearSelectedImage);
+
+    document.getElementById('postForm').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const text = document.getElementById('postText').value.trim();
+      const error = document.getElementById('postError');
+      if (!text) { error.textContent = t('postRequired'); error.classList.add('show'); return; }
+      const newPost = {
+        id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2),
+        grade: document.getElementById('postGrade').value,
+        text: text,
+        image: selectedImageData,
+        createdAt: new Date().toISOString(),
+        likes: [],
+        comments: []
+      };
+      posts.push(newPost);
+      savePosts();
+      selectedGrade = 'All';
+      document.querySelectorAll('.grade-btn').forEach(function (button) {
+        button.classList.toggle('active', button.dataset.grade === 'All');
+      });
+      closeOverlay('composeModal');
+      renderFeed();
+      alert(t('postSaved'));
+    });
+
+    // Initial page setup.
+    setLanguage('om');
+    renderFeed();
+  </script>
+</body>
+</html>
